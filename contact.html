@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact — Yoonjung Hwang</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  background:#042a5c;
+  color:#fff;
+}
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+}
+
+.header-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding:2rem 3rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+header a{
+  color:#fff;
+  text-decoration:none;
+}
+
+nav a{
+  margin-left:2rem;
+  font-size:0.9rem;
+  opacity:0.7;
+}
+
+nav a:hover{
+  opacity:1;
+}
+
+.contact-section a{
+  color:#fff;
+  text-decoration:none;
+}
+.contact-section{
+  max-width:1100px;
+  margin:0 auto;
+  padding:12rem 3rem 6rem 3rem;
+}
+
+.contact-section h1{
+  font-size:clamp(2.5rem, 6vw, 4rem);
+  margin-bottom:2rem;
+}
+
+.contact-info{
+  font-size:1.1rem;
+  line-height:1.8;
+  opacity:0.9;
+}
+
+.contact-info p{
+  margin-bottom:1rem;
+}
+
+.email{
+  margin-top:2rem;
+  font-weight:500;
+}
+
+.email a{
+  text-decoration:underline;
+}
+
+.header-inner,
+.about-section{
+  max-width: clamp(1100px, 75vw, 1400px);
+}
+
+  .header-inner,
+  .about-section,
+  .contact-section{
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- Global Header Component -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <a href="index.html">Yoonjung Hwang</a>
+    </div>
+    <nav>
+      <a href="archive.html?filter=words">Archive</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Contact Page Main Content -->
+<main class="contact-section">
+  <!-- Page Title -->
+  <h1>Contact</h1>
+
+  <!-- Contact Information Block -->
+  <div class="contact-info">
+    <p>Yoonjung Hwang</p>
+    <p>Graphic Design Student</p>
+    <p>OCAD University, Toronto</p>
+
+    <div class="email">
+      <p>Email:</p>
+      <p>
+        <a href="mailto:hwangyoonjung@ocadu.ca">hwangyoonjung@ocadu.ca</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

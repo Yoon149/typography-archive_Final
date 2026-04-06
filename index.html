@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yoonjung Hwang — Personal Site</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  background:#042a5c;
+  color:#fff;
+  overflow-x:hidden;
+  padding-top:120px;
+}
+
+nav a:hover{
+  opacity:1;
+}
+
+
+.motion-row {
+  display: grid;
+  grid-template-columns: 0.8fr 0.4fr 1.8fr;
+  height: 100dvh;
+}
+
+
+
+.motion-section,
+.motion-center{
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+}
+
+.motion-section{
+  padding-left:2rem;
+}
+
+.motion-center{
+  justify-content:center;
+}
+
+.motion-track{
+  display:flex;
+  flex-direction:column;
+}
+
+
+
+.motion-column{
+  display:flex;
+  flex-direction:column;
+  gap: 0.3rem;
+}
+
+
+.motion-horizontal{
+  display:flex;
+  gap:6rem;
+  animation:horizontalLoop 30s linear infinite;
+}
+
+.motion-stack{
+  display:flex;
+  flex-direction:column;
+  gap: 0.5rem;
+}
+
+
+
+.motion-section.right .type-block{
+  font-size:clamp(5rem, 12vw, 10rem);
+}
+.motion-section.left .type-block {
+  font-size: clamp(1.8rem, 5vw, 3.8rem);
+}
+
+
+@keyframes verticalLoop{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-50%);}
+}
+
+@keyframes horizontalLoop{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+
+@keyframes verticalLoopDown {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(50%); }
+}
+
+
+.type-block {
+  font-size: clamp(1.6rem, 4vw, 3.2rem);
+  white-space: nowrap;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.type-block:hover {
+  transform: scale(1.08);
+  opacity: 0.6;
+}
+
+
+
+
+.jp-left-1 {
+  font-family: "Source Han Sans JP", sans-serif;
+  font-weight: 900;
+}
+
+.jp-left-2 {
+  font-family: "Kozuka Mincho Pro", serif;
+  font-weight: 200;
+}
+
+.jp-center-1{
+  font-family:"Toppan Bunkyu Mincho Pr6N", serif;
+  font-weight:400; 
+}
+
+.jp-center-2{
+  font-family:"Kurobara Gothic", sans-serif;
+  font-weight:900; 
+}
+
+.jp-center-3{
+  font-family:"TA Kokoro No 2", sans-serif;
+  font-weight:400; 
+}
+
+.jp-right-1{
+  font-family:"Rounded Mplus 1c", sans-serif;
+  font-weight:100;
+}
+
+.jp-right-2{
+  font-family:"Hiragino Kaku Gothic ProN", sans-serif;
+  font-weight:300; 
+}
+
+.jp-right-3{
+  font-family:"Rounded Mplus 1c", sans-serif;
+  font-weight:300;
+}
+
+
+
+.kr-left-1{
+  font-family:"Noto Sans KR", sans-serif;
+  font-weight:900; 
+}
+
+.kr-left-2{
+  font-family:"Inter KR", sans-serif;
+  font-weight:100; 
+}
+
+.kr-left-3{
+  font-family:"Sandoll Gothic Neo3", sans-serif;
+  font-weight:100; 
+}
+
+.kr-left-4{
+  font-family:"SunBatang", serif;
+  font-weight:300; 
+}
+
+
+.kr-center-1{
+  font-family:"LOTTERIA Chab", sans-serif;
+  font-weight:400;
+}
+
+.kr-center-2{
+  font-family:"UhBee Jisyuk", cursive;
+  font-weight:400;
+}
+
+.kr-center-3{
+  font-family:"HS Bombaram", sans-serif;
+  font-weight:400;
+}
+
+.kr-right-1{
+  font-family:"Nanum Pen Script", cursive;
+  font-weight:900; 
+}
+
+.kr-right-2{
+  font-family:"Kyobo Handwriting 2024", cursive;
+  font-weight:900; 
+}
+
+.kr-right-3{
+  font-family:"NanumSquare", sans-serif;
+  font-weight:300; 
+}
+.en-left-1{
+  font-family:"Helvetica", sans-serif;
+  font-weight:700;
+  font-style:oblique;
+}
+
+.en-left-2{
+  font-family:"IBM Plex Sans", sans-serif;
+  font-weight:100; 
+}
+
+.en-left-3{
+  font-family:"Adobe Caslon Pro", serif;
+  font-weight:400; 
+}
+
+.en-center-1{
+  font-family:"Didot", serif;
+  font-weight:400;
+}
+
+.en-center-2{
+  font-family:"Neue Haas Display Pro", sans-serif;
+  font-weight:100; 
+}
+
+.en-center-3{
+  font-family:"Impact", sans-serif;
+  font-weight:900; 
+}
+
+.en-right-1{
+  font-family:"Big Caslon", serif;
+  font-weight:500; 
+}
+
+.en-right-2{
+  font-family:"PP Editorial New", serif;
+  font-weight:200; 
+}
+
+.en-right-3{
+  font-family:"Montserrat", sans-serif;
+  font-weight:900; 
+}
+
+
+.motion-section.left .motion-track {
+  animation: verticalLoop 12s linear infinite;
+}
+
+.motion-center .motion-horizontal {
+  animation: horizontalLoop 8s linear infinite;
+}
+
+.motion-section.right .motion-track {
+  animation: verticalLoopDown 27s linear infinite;
+}
+
+.hero {
+  min-height: 100vh;
+  padding: 12rem 2rem 6rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  margin-bottom: 1.5rem;
+}
+
+.hero p {
+  max-width: 600px;
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+
+
+header a {
+  color: #fff;
+  text-decoration: none;
+}
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+}
+
+
+.header-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding:2rem 3rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+
+
+nav a{
+  margin-left:2rem;
+  font-size:0.9rem;
+  opacity:0.7;
+}
+
+header .logo a,
+header nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+
+
+
+@media (max-width: 768px) {
+
+  .header-inner{
+    flex-direction: column;
+    align-items: flex-start;
+    gap:1rem;
+  }
+
+  nav{
+    display:flex;
+    flex-direction: column;
+    gap:0.5rem;
+  }
+
+  nav a{
+    margin-left:0;
+  }
+
+}
+
+@media (min-width: 1400px){
+
+  .header-inner,
+  .about-section,
+  .contact-section,
+  .archive-wrap{
+    max-width: 75vw;
+  }
+
+  .header-inner,
+  .about-section,
+  .contact-section{
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  .archive-wrap{
+    grid-template-columns: 18% 1fr;
+  }
+
+  .hero{
+    max-width: 75vw;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+  <!-- Global Header Component -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <a href="index.html">Yoonjung Hwang</a>
+    </div>
+    <nav>
+      <a href="archive.html?filter=words">Archive</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Main Page Content -->
+<main>
+
+<!-- Motion Row Component -->
+<section class="motion-row content-start">
+
+<div class="motion-section left">
+
+  <div class="motion-track">
+
+    <div class="motion-column">
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Hello there</div>
+      <div class="type-block jp-left-1" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Hello there</div>
+      <div class="type-block jp-left-2" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Hello there</div>
+      <div class="type-block jp-left-1" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block jp-left-2" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="en">Typography</div>
+
+    </div>
+
+
+    <div class="motion-column">
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Hello there</div>
+      <div class="type-block jp-left-1" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Hello there</div>
+      <div class="type-block jp-left-2" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Hello there</div>
+      <div class="type-block jp-left-1" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block jp-left-2" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="en">Typography</div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="motion-center">
+  <div class="motion-horizontal">
+
+    <div class="motion-stack">
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="en">Typography</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="en">Typography</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="en">Typography</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="en">Typography</div>
+
+    </div>
+
+    <div class="motion-stack">
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="en">Typography</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="en">Typography</div>
+
+    </div>
+
+  </div>
+</div>
+
+
+<div class="motion-section right">
+  <div class="motion-track">
+
+    <div class="motion-column">
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+
+    </div>
+
+    <div class="motion-column">
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+      <div class="type-block" data-lang="kr">안녕하세요</div>
+      <div class="type-block" data-lang="en">Welcome</div>
+      <div class="type-block" data-lang="jp">はじめまして</div>
+      <div class="type-block" data-lang="kr">반가워요</div>
+      <div class="type-block" data-lang="en">Hello</div>
+    </div>
+
+  </div>
+</div>
+
+</section>
+<!-- Hero Introduction Section -->
+<section class="hero">
+
+
+  <h1>
+    Fonts<br>
+    three different languages
+  </h1>
+  <p>
+    I explore visual language through typography.<br>
+    Currently building a personal archive of design work and experiments.
+  </p>
+</section>
+
+</main>
+
+
+
+<script>
+
+// Language-based navigation interaction (clicking motion text routes to archive filters)
+document
+  .querySelectorAll(".motion-row .type-block[data-lang]")
+  .forEach(el => {
+
+    el.style.cursor = "pointer";
+
+    el.addEventListener("click", () => {
+      const lang = el.dataset.lang;
+if (lang === "kr") {
+  window.location.href = "archive.html?filter=kr";
+}
+if (lang === "en") {
+  window.location.href = "archive.html?filter=en";
+}
+if (lang === "jp") {
+  window.location.href = "archive.html?filter=jp";
+}
+
+
+    });
+
+  });
+
+// Randomized font styling system for motion typography
+const centerJPFonts = [
+  "jp-center-1",
+  "jp-center-2",
+  "jp-center-3"
+];
+
+document
+.querySelectorAll(".motion-center .type-block[data-lang='jp']")
+.forEach(el => {
+
+  const randomFont =
+    centerJPFonts[Math.floor(Math.random() * centerJPFonts.length)];
+
+  el.classList.add(randomFont);
+
+});
+
+const rightJPFonts = [
+  "jp-right-1",
+  "jp-right-2",
+  "jp-right-3"
+];
+
+document
+.querySelectorAll(".motion-section.right .type-block[data-lang='jp']")
+.forEach(el => {
+
+  const randomFont =
+    rightJPFonts[Math.floor(Math.random() * rightJPFonts.length)];
+
+  el.classList.add(randomFont);
+
+}); 
+
+
+const leftKRFonts = [
+  "kr-left-1",
+  "kr-left-2",
+  "kr-left-3",
+  "kr-left-4"
+];
+
+document
+.querySelectorAll(".motion-section.left .type-block[data-lang='kr']")
+.forEach(el => {
+
+  const randomFont =
+    leftKRFonts[Math.floor(Math.random() * leftKRFonts.length)];
+
+  el.classList.add(randomFont);
+
+});
+
+const centerKRFonts = [
+  "kr-center-1",
+  "kr-center-2",
+  "kr-center-3"
+];
+
+document
+.querySelectorAll(".motion-center .type-block[data-lang='kr']")
+.forEach(el => {
+
+  const randomFont =
+    centerKRFonts[Math.floor(Math.random() * centerKRFonts.length)];
+
+  el.classList.add(randomFont);
+
+});
+
+
+
+const rightKRFonts = [
+  "kr-right-1",
+  "kr-right-2",
+  "kr-right-3"
+];
+
+document
+.querySelectorAll(".motion-section.right .type-block[data-lang='kr']")
+.forEach(el => {
+
+  const randomFont =
+    rightKRFonts[Math.floor(Math.random() * rightKRFonts.length)];
+
+  el.classList.add(randomFont);
+
+});
+
+const leftENFonts = [
+  "en-left-1",
+  "en-left-2",
+  "en-left-3"
+];
+
+document
+.querySelectorAll(".motion-section.left .type-block[data-lang='en']")
+.forEach(el => {
+
+  const randomFont =
+    leftENFonts[Math.floor(Math.random() * leftENFonts.length)];
+
+  el.classList.add(randomFont);
+
+});
+
+const centerENFonts = [
+  "en-center-1",
+  "en-center-2",
+  "en-center-3"
+];
+
+document
+.querySelectorAll(".motion-center .type-block[data-lang='en']")
+.forEach(el => {
+
+  const randomFont =
+    centerENFonts[Math.floor(Math.random() * centerENFonts.length)];
+
+  el.classList.add(randomFont);
+
+});
+
+const rightENFonts = [
+  "en-right-1",
+  "en-right-2",
+  "en-right-3"
+];
+
+document
+.querySelectorAll(".motion-section.right .type-block[data-lang='en']")
+.forEach(el => {
+
+  const randomFont =
+    rightENFonts[Math.floor(Math.random() * rightENFonts.length)];
+
+  el.classList.add(randomFont);
+
+});
+
+</script>
+
+
+</body>
+</html>

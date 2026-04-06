@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — Yoonjung Hwang</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  background:#042a5c;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+}
+
+.header-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding:2rem 3rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+header a{
+  color:#fff;
+  text-decoration:none;
+}
+
+nav a{
+  margin-left:2rem;
+  font-size:0.9rem;
+  opacity:0.7;
+}
+
+nav a:hover{
+  opacity:1;
+}
+
+.about-section{
+  max-width:1100px;
+  margin:0 auto;
+  padding:12rem 3rem 6rem 3rem;
+}
+
+.about-section h1{
+  font-size:clamp(2.5rem, 6vw, 4rem);
+  margin-bottom:2rem;
+}
+
+.about-section p{
+  max-width:700px;
+  font-size:1.1rem;
+  line-height:1.7;
+  opacity:0.9;
+  margin-bottom:1.5rem;
+}
+
+@media (min-width: 1400px){
+
+  .header-inner,
+  .about-section,
+  .contact-section,
+  .archive-wrap{
+    max-width: 75vw;
+  }
+
+  .header-inner,
+  .about-section,
+  .contact-section{
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  .archive-wrap{
+    grid-template-columns: 18% 1fr;
+  }
+
+  .hero{
+    max-width: 75vw;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- Global Header Component -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <a href="index.html">Yoonjung Hwang</a>
+    </div>
+    <nav>
+      <a href="archive.html?filter=words">Archive</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- About Page Main Content -->
+<main class="about-section">
+
+  <!-- Page Title -->
+  <h1>About</h1>
+
+  <!-- Project Description -->
+  <p>
+    This site is not a static portfolio.
+    It is a typographic archive dedicated to exploring the visual structure of language.
+  </p>
+
+  <p>
+    Words that share the same meaning take on different forms 
+    across Korean, English, and Japanese.
+    Each writing system carries its own rhythm, weight, and spatial logic.
+  </p>
+
+  <p>
+    Through the use of multiple typefaces,
+    this project examines how a single word can transform visually
+    while maintaining its core meaning.
+  </p>
+
+  <p>
+    The goal is to build a living archive —
+    a space where meaning and form coexist,
+    and where typography becomes both subject and experience.
+  </p>
+</main>
+
+
+</body>
+</html>

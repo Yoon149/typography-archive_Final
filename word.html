@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Word — Yoonjung Hwang</title>
+
+<style>
+
+  *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background:#042a5c;
+  color:#fff;
+  overflow-y: scroll;
+}
+
+.archive-wrap {
+  max-width:1100px;
+  margin:0 auto;
+  padding:2rem 3rem;
+  display:grid;
+  gap:4rem;
+}
+
+.archive-nav {
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+  font-size:1.2rem;
+  font-weight:500;
+  opacity:0.85;
+}
+
+@media (max-width:768px){
+
+
+
+.controls{
+  flex-direction:column;
+  gap:1rem;
+}
+
+.word-navigation{
+  gap:120px;
+}
+
+}
+
+
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+}
+
+.content-start {
+  margin-top:140px;
+}
+
+.header-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding:2rem 3rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+header .logo a,
+header nav a{
+  font-size:0.9rem;
+  font-weight:500;
+}
+
+
+
+
+
+.word-content{
+  display:flex;
+  flex-direction:column;
+  padding-top:2rem;
+  width:100%;
+  min-width:0;
+}
+
+.controls{
+  align-self:flex-start;
+  display:flex;
+  gap:1rem;
+  margin-bottom:4rem;
+  width:100%;
+  max-width:500px;
+}
+
+
+.meaning{
+  opacity:0.7;
+  text-align:center;
+  max-width:700px;
+  margin:0 auto;
+  line-height:1.6;
+  word-wrap:break-word;
+}
+
+
+.font-dropdown{
+  position:relative;
+  flex:1;
+}
+
+.font-selected{
+  background:white;
+  color:#042a5c;
+  height:44px;             
+  padding:0 1rem;
+  display:flex;
+  align-items:center;
+  border-radius:8px;
+  cursor:pointer;
+  white-space:nowrap;        
+  overflow:hidden;           
+  text-overflow:ellipsis;  
+}
+
+
+.font-options{
+  position:absolute;
+  top:110%;
+  left:0;
+  width:100%;
+  background:white;
+  border-radius:8px;
+  max-height:300px;  
+  overflow-y:auto;    
+  z-index:100;
+}
+
+.font-options::-webkit-scrollbar{
+  width:6px;
+}
+
+.font-options::-webkit-scrollbar-thumb{
+  background:#042a5c;
+  border-radius:4px;
+}
+
+.font-options div{
+  padding:0.7rem 1rem;
+  cursor:pointer;
+  color:#042a5c;
+}
+
+.font-options div:hover{
+  background:#e5f2f7;
+}
+
+
+
+.language-dropdown{
+  position:relative;
+  width:120px;
+}
+
+.language-selected{
+  background:white;
+  color:#042a5c;
+  height:44px;
+  padding:0 1rem;
+  display:flex;
+  align-items:center;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.language-options{
+  position:absolute;
+  top:110%;
+  left:0;
+  width:100%;
+  background:white;
+  border-radius:8px;
+  overflow:hidden;
+  z-index:100;
+}
+
+.language-options div{
+  padding:0.7rem 1rem;
+  cursor:pointer;
+  color:#042a5c;
+}
+
+.language-options div:hover{
+  background:#e5f2f7;
+}
+
+.hidden{
+  display:none;
+}
+
+
+
+
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+
+.word-display{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:clamp(3rem,8vw,8rem);
+  text-align:center;
+  padding:0 20px;
+}
+
+#scrollTopBtn{
+  position:fixed;
+  bottom:40px;
+  right:40px;
+  width:48px;
+  height:48px;
+  border:none;
+  border-radius:50%;
+  background:white;
+  color:#042a5c;
+  font-size:20px;
+  cursor:pointer;
+  display:none;
+  z-index:999;
+  transition:opacity 0.3s ease;
+}
+
+#scrollTopBtn:hover{
+  opacity:0.8;
+}
+
+.word-navigation{
+  margin-top:60px;
+  display:flex;
+  justify-content:center;
+  gap:clamp(80px,20vw,600px);
+  font-size:2rem;
+}
+
+.nav-arrow{
+  cursor:pointer;
+  opacity:0.8;
+  transition:opacity 0.2s ease;
+  padding:10px 20px;
+}
+
+.nav-arrow:hover{
+  opacity:1;
+}
+
+.word-definition{
+  margin-top:30px;
+  text-align:center;
+  max-width:700px;
+  margin-left:auto;
+  margin-right:auto;
+  line-height:1.6;
+  opacity:0.9;
+  word-wrap:break-word;
+}
+
+.header-inner,
+.about-section,
+.contact-section,
+.archive-wrap{
+  max-width: clamp(1100px, 75vw, 1400px);
+}
+
+  .header-inner,
+  .about-section,
+  .contact-section{
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  .archive-wrap{
+    grid-template-columns: 18% 1fr;
+  }
+
+  .hero{
+    max-width: 75vw;
+  }
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- Global Header Component -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <a href="index.html">Yoonjung Hwang</a>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Word Page Layout -->
+<main class="archive-wrap content-start">
+  <!-- Archive Navigation Component -->
+  <aside class="archive-nav">
+    <a href="archive.html?filter=words">Words</a>
+    <a href="archive.html?filter=all">All</a>
+    <a href="archive.html?filter=en">English</a>
+    <a href="archive.html?filter=kr">Korean</a>
+    <a href="archive.html?filter=jp">Japanese</a>
+  </aside>
+
+  <!-- Word Interaction Interface Component -->
+<div class="word-content">
+  <!-- Language & Font Control Panel -->
+  <div class="controls">
+    <div class="language-dropdown">
+      <div class="language-selected" id="language-selected"></div>
+      <div class="language-options hidden" id="language-options"></div>
+    </div>
+
+    <div class="font-dropdown">
+      <div class="font-selected">Select Font</div>
+      <div class="font-options hidden" id="font-options"></div>
+    </div>
+  </div>
+
+<!-- Word Description / Instruction -->
+<div class="meaning" id="meaning">
+This is one word shared across three countries, and it carries the same meaning in each language. Please select different languages and typefaces to explore and compare.
+</div>
+
+<!-- Dynamic Word Display -->
+<div class="word-display" id="word-display"></div>
+<div class="word-definition" id="word-definition"></div>
+
+<div class="word-navigation">
+  <a id="prevWord" class="nav-arrow">&lt;</a>
+  <a id="nextWord" class="nav-arrow">&gt;</a>
+</div>
+
+</div>
+
+</main>
+
+
+
+<script>
+
+// Retrieve word from URL query parameter
+const params = new URLSearchParams(window.location.search);
+const word = params.get("word");
+
+const wordDisplay = document.getElementById("word-display");
+
+
+
+// Detect base language of the word (Korean, Japanese, English)
+function detectLanguage(text){
+  if(/[가-힣]/.test(text)) return "kr";
+  if(/[ぁ-んァ-ン一-龯]/.test(text)) return "jp";
+  return "en";
+}
+
+let baseLang = word ? detectLanguage(word) : "en";
+
+let currentLang = baseLang;
+
+// Translation mapping system (cross-language word equivalency)
+const translations = {
+  "花": { en: "Flower", kr: "꽃", jp: "花" },
+  "확신": { en: "Conviction", kr: "확신", jp: "確信" },
+  "夕焼け": { en: "Sunset", kr: "노을", jp: "夕焼け" },
+  "香り": { en:"Fragrance", kr: "향기", jp: "香り" },
+  "星の光": { en: "Starlight", kr: "별빛", jp: "星の光" },
+  "Understanding": { en:"Understanding", kr:"이해", jp: "理解" },
+  "감사" : { en: "Gratitude", kr: "감사", jp:"感謝" },
+  "Freedom" : { en:"Freedom", kr: "자유", jp: "自由" },
+  "꿈" : { en:"Dream", kr:"꿈", jp:"夢" },
+  "春" : { en: "Spring", kr: "봄", jp: "春" },
+  "설렘" : { en: "Excitement", kr: "설렘", jp: "ときめき" },
+  "Change" : { en: "Change", kr: "변화", jp: "変化"  },
+  "안정" : { en: "Stability", kr: "안정", jp: "安定" },
+  "Friendship" : { en: "Friendship", kr: "우정", jp:"友情" },
+  "만족": { en: "Satisfaction", kr: "만족", jp:"満足" },
+  "Growth": { en: "Growth", kr: "성장", jp: "成長" },
+  "温かさ": { en: "Warmth", kr: "따듯함", jp: "温かさ" },
+  "Challenge" : { en: "Challenge", kr: "도전", jp: "挑戦" },
+  "Consideration" : { en: "Consideration", kr: "배려", jp: "思いやり" },
+  "平和" : { en: "Peace", kr: "평화", jp: "平和" },
+  "자부심" : { en: "Pride", kr: "자부심", jp: "誇り" },
+  "환희" : { en: "Elation", kr: "환희", jp: "歓喜" },
+  "믿음" : { en: "Belief", kr: "믿음", jp: "信頼" },
+  "Potential" : { en: "Potential", kr: "잠재력", jp: "可能性" },
+  "日差し" : { en: "Sunlight", kr: "햇살", jp: "日差し" },
+  "Development" : { en: "Development", kr: "발전", jp: "発展" },
+  "Hope" : { en: "Hope", kr: "희망", jp: "希望" },
+  "기쁨" : { en: "Joy", kr: "기쁨", jp: "喜び" },
+  "光" : { en: "Light", kr: "빛", jp : "光" },
+  "사랑" : { en: "Love", kr: "사랑", jp: "愛" },
+  "신뢰" : { en: "Trust", kr: "신뢰", jp: "信頼" },
+  "Beginning" : { en: "Beginning", kr: "시작", jp: "始まり" },
+  "Possibility" : { en: "Possibility", kr: "가능성", jp: "可能性" },
+  
+};
+
+
+// Font library organized by language category
+const fonts = {
+  en: ["Helvetica",
+"Helvetica Neue",
+"Arial",
+"Avenir",
+"Avenir Next",
+"Inter",
+"Roboto",
+"SF Pro",
+"IBM Plex Sans",
+"Montserrat",
+"Space Grotesk",
+"Satoshi Variable",
+"Atkinson Hyperlegible",
+
+"Times New Roman",
+"Adobe Garamond Pro",
+"Baskerville",
+"Adobe Caslon Pro",
+"Georgia",
+"Didot",
+"Bodoni Std",
+"Libre Baskerville",
+"Charter",
+"PT Serif",
+
+"Futura",
+
+"Impact",
+"Bebas Neue",
+"Oswald",
+"Big Caslon",
+"PP Editorial New",
+],
+  kr: ["Noto Sans KR",
+"Apple SD Gothic Neo",
+"Pretendard",
+"NanumGothic",
+"NanumSquare",
+"Wanted Sans",
+"Gmarket Sans",
+"IBM Plex Sans KR",
+"Interop",
+"Source Han Sans K",
+"KoPubWorldDotum",
+"Sandoll GothicNeo1",
+
+"Pretendard Variable",
+"SUIT Variable",
+"Kakao Big Sans",
+"D2Coding",
+"NEXON Lv2 Gothic",
+"NEXON Lv1 Gothic",
+"BM DoHyeon",
+"Cafe24 Ohsquare",
+"S-Core Dream",
+"Elice DigitalCoding",
+
+"Noto Serif CJK KR",
+"Nanum Myeongjo",
+"KoPubWorldBatang",
+"AppleMyungjo",
+"Chosun Centennial",
+"RIDIBatang",
+"GimpoBatang",
+"GyeonggiBatang",
+"SunBatang",
+"Eulyoo1945",
+"JejuMyeongjo",
+"Iropke Batang",
+"MaruBuri",
+
+"BM HANNA Pro",
+"BM DoHyeon",
+"BM YEONSUNG",
+"Cafe24 Dangdanghae",
+"Cafe24 Ssurround",
+"Sandoll Mapssi",
+"Kakao Small Sans",
+"TmonMonsori",
+"NEXON Football Gothic",
+"LOTTERIA CHAB",
+"Tmoney RoundWind",
+"UhBee Se_hyun",
+"UhBee Jisyuk jisyuk",
+"Jalnan",
+
+"Nanum Pen Script",
+"Nanum Brush Script",
+"UhBee Miwan",
+"JejuHallasan",
+"Hakgyoansim Doldam",
+"GangwonEduAll",
+"KCCMurukmuruk",],
+  jp: ["Hiragino Kaku Gothic ProN",
+"Yu Gothic",
+"MS Gothic",
+"Meiryo",
+"Noto Sans JP",
+
+"BIZ UDGothic",
+
+"YuMincho",
+"Kozuka Mincho Pro",
+
+"Noto Serif JP",
+
+"Toppan Bunkyu Gothic",
+
+"Klee One",
+"SanaFon",]
+};
+
+const definitions = {
+"花": "The seed-bearing part of a plant, consisting of reproductive organs (stamens and carpels) that are typically surrounded by brightly colored petals and green sepals.",
+
+"확신": "A firmly held belief or opinion.",
+
+"夕焼け": "The time in the evening when the sun disappears or daylight fades.",
+
+"香り": "A pleasant, sweet smell.",
+
+"星の光": "The light that comes from the stars.",
+
+"Understanding": "The ability to understand something; comprehension.",
+
+"감사": "The quality of being thankful; readiness to show appreciation for and to return kindness.",
+
+"Freedom": "The power or right to act, speak, or think as one wants without hindrance or restraint.",
+
+"꿈": "A cherished aspiration, ambition, or ideal.",
+
+"春": "The season after winter and before summer, in which vegetation begins to appear, in the northern hemisphere from March to May and in the southern hemisphere from September to November.",
+
+"설렘": "A feeling of great enthusiasm and eagerness.",
+
+"Change": "The act or instance of making or becoming different.",
+
+"안정": "The state of being stable.",
+
+"Friendship": "The emotions or conduct of friends; the state of being friends.",
+
+"만족": "Fulfillment of one's wishes, expectations, or needs, or the pleasure derived from this.",
+
+"Growth": "The process of increasing in physical size.",
+
+"温かさ": "The quality, state, or sensation of being warm; moderate and comfortable heat.",
+
+"Challenge": "A call to take part in a contest or competition, especially a duel.",
+
+"Consideration": "Careful thought, typically over a period of time.",
+
+"平和": "Freedom from disturbance; tranquility.",
+
+"자부심": "A feeling of deep pleasure or satisfaction derived from one's own achievements, the achievements of those with whom one is closely associated, or from qualities or possessions that are widely admired.",
+
+"환희": "Great happiness and exhilaration.",
+
+"믿음": "Trust, faith, or confidence in someone or something.",
+
+"Potential": "Latent qualities or abilities that may be developed and lead to future success or usefulness.",
+
+"日差し": "Light from the sun.",
+
+"Development": "The process of developing or being developed.",
+
+"Hope": "A feeling of trust.",
+
+"기쁨": "A feeling of great pleasure and happiness.",
+
+"光": "The natural agent that stimulates sight and makes things visible.",
+
+"사랑": "An intense feeling of deep affection.",
+
+"신뢰": "Firm belief in the reliability, truth, ability, or strength of someone or something.",
+
+"Beginning": "The point in time or space at which something starts.",
+
+"Possibility": "A thing that may happen or be the case.",
+
+
+
+
+};
+
+const definitionDisplay = document.getElementById("word-definition");
+
+if(word){
+  wordDisplay.textContent = word;
+
+  if(definitions[word]){
+    definitionDisplay.textContent = definitions[word];
+  }
+}
+
+// Scroll-to-top interaction behavior
+const scrollBtn = document.getElementById("scrollTopBtn");
+
+if(scrollBtn){
+  window.addEventListener("scroll", ()=>{
+    if(window.scrollY > 300){
+      scrollBtn.style.display = "block";
+    }else{
+      scrollBtn.style.display = "none";
+    }
+  });
+
+  scrollBtn.addEventListener("click", ()=>{
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+  });
+}
+
+
+// Font dropdown interaction system
+const fontOptions = document.getElementById("font-options");
+const fontSelected = document.querySelector(".font-selected");
+
+let selectedFont = "";
+
+// Dynamically render font options based on selected language
+function renderFonts(lang){
+  fontOptions.innerHTML = "";
+
+  fonts[lang].forEach(font=>{
+    const div = document.createElement("div");
+    div.textContent = font;
+    
+div.addEventListener("click",()=>{
+  selectedFont = font;
+  fontSelected.textContent = font;
+  fontOptions.classList.add("hidden");
+
+ wordDisplay.style.fontFamily = `"${font}", Meiryo, "Yu Gothic", "游ゴシック体", sans-serif`;
+
+  if(font === "Hiragino Kaku Gothic ProN"){
+    wordDisplay.style.fontWeight = 300;
+  } else if(font === "Yu Gothic"){
+    wordDisplay.style.fontWeight = 400;
+  } else {
+    wordDisplay.style.fontWeight = "normal";
+  }
+
+});
+
+    fontOptions.appendChild(div);
+  });
+}
+
+fontSelected.addEventListener("click",()=>{
+  fontOptions.classList.toggle("hidden");
+});
+
+
+const languageSelected = document.getElementById("language-selected");
+const languageOptions = document.getElementById("language-options");
+
+// Language switching interface and dynamic word translation
+function renderLanguageDropdown(){
+  languageSelected.textContent = currentLang.toUpperCase();
+  languageOptions.innerHTML = "";
+
+  ["en","kr","jp"].forEach(lang=>{
+    if(lang !== currentLang){
+      const div = document.createElement("div");
+      div.textContent = lang.toUpperCase();
+
+      div.addEventListener("click",()=>{
+        currentLang = lang;
+        if (translations[word] && translations[word][lang]) {
+        wordDisplay.textContent = translations[word][lang];
+  }
+
+        renderLanguageDropdown();
+        renderFonts(lang);
+        languageOptions.classList.add("hidden");
+      });
+
+      languageOptions.appendChild(div);
+    }
+  });
+}
+
+languageSelected.addEventListener("click",()=>{
+  languageOptions.classList.toggle("hidden");
+});
+
+renderLanguageDropdown();
+
+
+
+renderFonts(currentLang);
+
+// Word navigation system
+const wordList = [
+"花","확신","夕焼け","香り","星の光","Understanding","감사","Freedom",
+"꿈","春","설렘","Change","안정","Friendship","만족","Growth","温かさ",
+"Challenge","Consideration","平和","자부심","환희","믿음","Potential",
+"日差し","Development","Hope","기쁨","光","사랑","신뢰","Beginning","Possibility"
+];
+
+let currentIndex = wordList.indexOf(word);
+
+document.getElementById("prevWord").addEventListener("click", ()=>{
+  if(currentIndex > 0){
+    const prev = wordList[currentIndex - 1];
+    window.location.href = `word.html?word=${encodeURIComponent(prev)}`;
+  }
+});
+
+document.getElementById("nextWord").addEventListener("click", ()=>{
+  if(currentIndex < wordList.length - 1){
+    const next = wordList[currentIndex + 1];
+    window.location.href = `word.html?word=${encodeURIComponent(next)}`;
+  }
+});
+
+</script>
+
+<!-- Scroll To Top Utility Button -->
+<button id="scrollTopBtn">↑</button>
+
+</body>
+
+
+
+</html>
+

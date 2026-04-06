@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archive — Yoonjung Hwang</title>
+
+  <style>
+
+    *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #042a5c;
+      color: #fff;
+      overflow-y: scroll;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+ 
+
+   
+
+ .archive-wrap {
+  max-width: 1100px;
+  margin:0 auto;
+  padding: 2rem 3rem;
+  display: grid;
+  gap: 4rem;
+}
+ 
+
+
+header .logo a,
+header nav a{
+  font-size:0.9rem;
+  font-weight: 500;
+}
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+}
+
+
+
+.header-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding:2rem 3rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.content-start {
+  margin-top:140px;
+}
+
+
+.archive-nav button {
+  background: none;
+  border: none;
+  color: inherit;
+  text-align: left;
+  font-size: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+
+
+    .archive-nav button.active {
+      opacity: 1;
+      font-weight: 600;
+    }
+
+
+.font-list {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:2rem;
+}
+
+    .font-item {
+      align-items: start;
+      font-size: 1.6rem;
+      line-height: 1.4;
+      opacity: 0.9;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .font-item small {
+      display: block;
+      font-size: 0.75rem;
+      opacity: 0.5;
+      margin-top: 0.4rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+    
+@media (max-width: 1200px) {
+  .archive-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .font-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 768 이하 */
+@media (max-width: 768px) {
+  .font-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+#words-container{ 
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap:2rem;
+  font-size:2rem;
+  line-height:1.4;
+}
+
+.archive-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 1.2rem;  
+  font-weight: 500;
+  opacity: 0.85;
+}
+.archive-nav button {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+#words-container.hidden {
+  display: none !important;
+}
+
+.header-inner,
+.about-section,
+.contact-section,
+.archive-wrap{
+  max-width: clamp(1100px, 75vw, 1400px);
+}
+
+  .header-inner,
+  .about-section,
+  .contact-section{
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  .archive-wrap{
+    grid-template-columns: 18% 1fr;
+  }
+
+  .hero{
+    max-width: 75vw;
+  }
+
+
+
+  </style>
+</head>
+
+
+<body>
+
+<!-- Global Header Component -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <a href="index.html">Yoonjung Hwang</a>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Archive Page Main Layout -->
+<main class="archive-wrap content-start">
+
+ <!-- Archive Filter Navigation Component -->
+  <aside class="archive-nav">
+    <button data-filter="words">Words</button>
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="en">English</button>
+    <button data-filter="kr">Korean</button>
+    <button data-filter="jp">Japanese</button>
+  </aside>
+
+ <!-- Archive Font Grid Component -->
+  <div class="font-list">
+
+
+
+<div class="font-item" data-lang="jp">Hiragino Kaku Gothic ProN<small>Japanese · Classic / Standard Gothic</small></div> 
+<div class="font-item" data-lang="jp">YuGothic<small>Japanese · Classic / Standard Gothic</small></div> 
+<div class="font-item" data-lang="jp">MS Gothic<small>Japanese · Classic / Standard Gothic</small></div> 
+<div class="font-item" data-lang="jp">Meiryo<small>Japanese · Classic / Standard Gothic</small></div> 
+<div class="font-item" data-lang="jp">Noto Sans JP<small>Japanese · Classic / Standard Gothic</small></div>
+
+
+<div class="font-item" data-lang="jp">BIZ UDGothic<small>Japanese · Soft / Casual</small></div>
+
+
+<div class="font-item" data-lang="jp">YuMincho<small>Japanese · Classical Serif</small></div>
+<div class="font-item" data-lang="jp">Kozuka Mincho Pro<small>Japanese · Classical Serif</small></div>
+
+
+<div class="font-item" data-lang="jp">Noto Serif JP<small>Japanese · Modern Serif</small></div>
+
+
+<div class="font-item" data-lang="jp">Toppan Bunkyu Gothic<small>Japanese · Literary / Editorial</small></div>
+
+
+<div class="font-item" data-lang="jp">DotGothic16<small>Japanese · Display / Branding</small></div>
+
+
+<div class="font-item" data-lang="jp">Klee One<small>Japanese · Script / Handwritten</small></div>
+<div class="font-item" data-lang="jp">SanaFon<small>Japanese · Script / Handwritten</small></div>
+
+
+<div class="font-item" data-lang="kr">Noto Sans KR<small>Korean · Standard / Neutral Sans</small></div>
+<div class="font-item" data-lang="kr">Apple SD Gothic Neo<small>Korean · Standard / Neutral Sans</small></div>
+<div class="font-item" data-lang="kr">Pretendard<small>Korean · Standard / Neutral Sans</small></div>
+<div class="font-item" data-lang="kr">NanumGothic<small>Korean · Standard / Neutral Sans</small></div>
+<div class="font-item" data-lang="kr">NanumSquare<small>Korean · Standard / Neutral Sans</small></div>
+<div class="font-item" data-lang="kr">Wanted Sans<small>Korean · Standard / Neutral Sans</small></div>
+<div class="font-item" data-lang="kr">Gmarket Sans<small>Korean · Standard / Neutral Sans</small></div>
+<div class="font-item" data-lang="kr">IBM Plex Sans KR<small>Korean · Standard / Neutral Sans</small></div>
+<div class="font-item" data-lang="kr">Interop<small>Korean · Standard / Neutral Sans</small></div>
+<div class="font-item" data-lang="kr">Source Han Sans K<small>Korean · Standard / Neutral Sans</small></div>
+<div class="font-item" data-lang="kr">KoPubWorldDotum<small>Korean · Standard / Neutral Sans</small></div>
+<div class="font-item" data-lang="kr">Sandoll GothicNeo1<small>Korean · Standard / Neutral Sans</small></div>
+
+
+<div class="font-item" data-lang="kr">Pretendard Variable<small>Korean · Modern / UI Sans</small></div>
+<div class="font-item" data-lang="kr">SUIT Variable<small>Korean · Modern / UI Sans</small></div>
+<div class="font-item" data-lang="kr">Kakao Big Sans<small>Korean · Modern / UI Sans</small></div>
+<div class="font-item" data-lang="kr">D2Coding<small>Korean · Modern / UI Sans</small></div>
+<div class="font-item" data-lang="kr">NEXON Lv2 Gothic<small>Korean · Modern / UI Sans</small></div>
+<div class="font-item" data-lang="kr">NEXON Lv1 Gothic OTF<small>Korean · Modern / UI Sans</small></div>
+<div class="font-item" data-lang="kr">BM DoHyeon<small>Korean · Modern / UI Sans</small></div>
+<div class="font-item" data-lang="kr">Cafe24 Ohsquare<small>Korean · Modern / UI Sans</small></div>
+<div class="font-item" data-lang="kr">S-Core Dream<small>Korean · Modern / UI Sans</small></div>
+<div class="font-item" data-lang="kr">Elice DigitalCoding<small>Korean · Modern / UI Sans</small></div>
+
+
+<div class="font-item" data-lang="kr">Noto Serif CJK KR<small>Korean · Serif / Editorial Typefaces</small></div>
+<div class="font-item" data-lang="kr">Nanum Myeongjo<small>Korean · Serif / Editorial Typefaces</small></div>
+<div class="font-item" data-lang="kr">KoPubWorldBatang<small>Korean · Serif / Editorial Typefaces</small></div>
+<div class="font-item" data-lang="kr">AppleMyungjo<small>Korean · Serif / Editorial Typefaces</small></div>
+<div class="font-item" data-lang="kr">Chosun Centennial<small>Korean · Serif / Editorial Typefaces</small></div>
+<div class="font-item" data-lang="kr">RIDIBatang<small>Korean · Serif / Editorial Typefaces</small></div>
+<div class="font-item" data-lang="kr">GimpoBatang<small>Korean · Serif / Editorial Typefaces</small></div>
+<div class="font-item" data-lang="kr">GyeonggiBatang<small>Korean · Serif / Editorial Typefaces</small></div>
+<div class="font-item" data-lang="kr">SunBatang<small>Korean · Serif / Editorial Typefaces</small></div>
+<div class="font-item" data-lang="kr">Eulyoo1945<small>Korean · Serif / Editorial Typefaces</small></div>
+<div class="font-item" data-lang="kr">JejuMyeongjo<small>Korean · Serif / Editorial Typefaces</small></div>
+<div class="font-item" data-lang="kr">Iropke Batang<small>Korean · Serif / Editorial Typefaces</small></div>
+<div class="font-item" data-lang="kr">MaruBuri<small>Korean · Serif / Editorial Typefaces</small></div>
+
+
+<div class="font-item" data-lang="kr">BM HANNA Pro<small>Korean · Display / Branding</small></div>
+<div class="font-item" data-lang="kr">BM DoHyeon<small>Korean · Display / Branding</small></div>
+<div class="font-item" data-lang="kr">BM YEONSUNG<small>Korean · Display / Branding</small></div>
+<div class="font-item" data-lang="kr">Cafe24 Dangdanghae<small>Korean · Display / Branding</small></div>
+<div class="font-item" data-lang="kr">Cafe24 Ssurround<small>Korean · Display / Branding</small></div>
+<div class="font-item" data-lang="kr">Sandoll Mapssi<small>Korean · Display / Branding</small></div>
+<div class="font-item" data-lang="kr">Kakao Small Sans<small>Korean · Display / Branding</small></div>
+<div class="font-item" data-lang="kr">TmonMonsori<small>Korean · Display / Branding</small></div>
+<div class="font-item" data-lang="kr">NEXON Football Gothic<small>Korean · Display / Branding</small></div>
+<div class="font-item" data-lang="kr">LOTTERIA CHAB<small>Korean · Display / Branding</small></div>
+<div class="font-item" data-lang="kr">Tmoney RoundWind<small>Korean · Display / Branding</small></div>
+<div class="font-item" data-lang="kr">UhBee Se_hyun<small>Korean · Display / Branding</small></div>
+<div class="font-item" data-lang="kr">UhBee Jisyuk jisyuk<small>Korean · Display / Branding</small></div>
+<div class="font-item" data-lang="kr">Jalnan<small>Korean · Display / Branding</small></div>
+
+
+<div class="font-item" data-lang="kr">Nanum Pen Script<small>Korean · Script / Handwrite</small></div>
+<div class="font-item" data-lang="kr">Nanum Brush Script<small>Korean · Script / Handwrite</small></div>
+<div class="font-item" data-lang="kr">UhBee Miwan<small>Korean · Script / Handwrite</small></div>
+<div class="font-item" data-lang="kr">JejuHallasan<small>Korean · Script / Handwrite</small></div>
+<div class="font-item" data-lang="kr">Hakgyoansim Doldam<small>Korean · Script / Handwrite</small></div>
+<div class="font-item" data-lang="kr">GangwonEduAll<small>Korean · Script / Handwrite</small></div>
+<div class="font-item" data-lang="kr">KCCMurukmuruk<small>Korean · Script / Handwrite</small></div>
+
+
+<div class="font-item" data-lang="en">Helvetica<small>English · Sans</small></div>
+<div class="font-item" data-lang="en">Helvetica Neue<small>English · Sans</small></div>
+<div class="font-item" data-lang="en">Arial<small>English · Sans</small></div>
+<div class="font-item" data-lang="en">Avenir<small>English · Sans</small></div>
+<div class="font-item" data-lang="en">Avenir Next<small>English · Sans</small></div>
+<div class="font-item" data-lang="en">Inter<small>English · Sans</small></div>
+<div class="font-item" data-lang="en">Roboto<small>English · Sans</small></div>
+<div class="font-item" data-lang="en">SF Pro<small>English · Sans</small></div>
+<div class="font-item" data-lang="en">IBM Plex Sans<small>English · Sans</small></div>
+<div class="font-item" data-lang="en">Montserrat<small>English · Sans</small></div>
+<div class="font-item" data-lang="en">Space Grotesk<small>English · Sans</small></div>
+<div class="font-item" data-lang="en">Satoshi Variable<small>English · Sans</small></div>
+<div class="font-item" data-lang="en">Atkinson Hyperlegible<small>English · Sans</small></div>
+
+
+<div class="font-item" data-lang="en">Times New Roman<small>English · Serif / Branding / Editorial Serif</small></div>
+<div class="font-item" data-lang="en">Adobe Garamond Pro<small>English · Serif / Branding / Editorial Serif</small></div>
+<div class="font-item" data-lang="en">Baskerville<small>English · Serif / Branding / Editorial Serif</small></div>
+<div class="font-item" data-lang="en">Adobe Caslon Pro<small>English · Serif / Branding / Editorial Serif</small></div>
+<div class="font-item" data-lang="en">Georgia<small>English · Serif / Branding / Editorial Serif</small></div>
+<div class="font-item" data-lang="en">Didot<small>English · Serif / Branding / Editorial Serif</small></div>
+<div class="font-item" data-lang="en">Libre Baskerville<small>English · Serif / Branding / Editorial Serif</small></div>
+<div class="font-item" data-lang="en">Charter<small>English · Serif / Branding / Editorial Serif</small></div>
+<div class="font-item" data-lang="en">PT Serif<small>English · Serif / Branding / Editorial Serif</small></div>
+<div class="font-item" data-lang="en">PP Editorial New<small>English · Serif / Branding / Editorial Serif</small></div>
+
+
+<div class="font-item" data-lang="en">Futura<small>English · Geometric / Modern</small></div>
+
+
+<div class="font-item" data-lang="en">Impact<small>English · Display / Experimental</small></div>
+<div class="font-item" data-lang="en">Bebas Neue<small>English · Display / Experimental</small></div>
+<div class="font-item" data-lang="en">Oswald<small>English · Display / Experimental</small></div>
+<div class="font-item" data-lang="en">Big Caslon<small>English · Display / Experimental</small></div>
+<div class="font-item" data-lang="en">PP Editorial New<small>English · Display / Experimental</small></div>
+
+ 
+  </div>
+  <!-- Dynamic Words Grid (Rendered via JavaScript) -->
+<div id="words-container" class="hidden"></div>
+
+
+</main>
+
+
+<script>
+  // Archive filtering system initialization
+  const buttons = document.querySelectorAll(".archive-nav button");
+  const items = document.querySelectorAll(".font-item");
+  
+  // Handle archive filter button interaction and update URL state
+  buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+
+    buttons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const filter = btn.dataset.filter;
+
+
+history.pushState(null, "", "?filter=" + filter);
+
+if(filter === "words"){
+
+  document.querySelector(".font-list").classList.add("hidden");
+  wordsContainer.classList.remove("hidden");
+  renderWords();
+  return;
+
+} else {
+
+  document.querySelector(".font-list").classList.remove("hidden");
+  wordsContainer.classList.add("hidden");
+  wordsContainer.innerHTML = "";
+
+}
+
+
+    items.forEach(item => {
+      if (filter === "all" || item.dataset.lang === filter) {
+        item.classList.remove("hidden");
+      } else {
+        item.classList.add("hidden");
+      }
+    });
+
+  });
+});
+
+
+
+  
+
+  // Word dataset used for dynamic word rendering
+  const wordsData = [
+
+  "花", "확신", "夕焼け",
+
+  "香り",  "星の光", "Understanding",
+
+  "감사", "Freedom", "꿈",
+
+  "春", "설렘", "Change",
+
+  "안정", "Friendship", "만족",
+
+  "Growth", "温かさ", "Challenge",
+
+  "Consideration", "平和", "자부심",
+
+  "환희",  "믿음", "Potential",
+
+  "日差し", "Development", "Hope",
+
+  "기쁨", "光",  "사랑", 
+
+  "신뢰", "Beginning", "Possibility",
+
+];
+
+
+const wordsContainer = document.getElementById("words-container");
+
+
+// Render words dynamically when "Words" filter is selected
+function renderWords(){
+  wordsContainer.innerHTML = "";
+
+  wordsData.forEach(word=>{
+    const div = document.createElement("div");
+    div.textContent = word;
+    div.style.cursor = "pointer";
+
+    div.addEventListener("click", ()=>{
+
+      // Preserve current filter when navigating to word page
+      const params = new URLSearchParams(window.location.search);
+      const currentFilter = params.get("filter") || "all";
+
+      window.location.href =
+        "word.html?word=" +
+        encodeURIComponent(word) +
+        "&from=" +
+        currentFilter;
+
+    });
+
+    wordsContainer.appendChild(div);
+  });
+
+}
+
+
+
+// Restore active filter state on page load
+
+const params = new URLSearchParams(window.location.search);
+const filterFromURL = params.get("filter");
+
+if (filterFromURL) {
+  const targetButton = document.querySelector(
+    `.archive-nav button[data-filter="${filterFromURL}"]`
+  );
+  if (targetButton) {
+    targetButton.click();
+  }
+} else {
+  document.querySelector('[data-filter="all"]').click();
+}
+
+
+</script>
+
+</body>
+</html>
